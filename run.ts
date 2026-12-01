@@ -1,4 +1,6 @@
-import { spawnSync } from "node:child_process";
+
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const [day, part] = process.argv.slice(2);
 
@@ -7,10 +9,16 @@ if (!day || !part) {
   process.exit(1);
 }
 
-const result = spawnSync(
-  "tsx",
-  [`day${day}/part${part}.ts`],
-  { stdio: "inherit", shell: true }
-);
+const file = resolve(`day${day}/part${part}.ts`);
 
-process.exit(result.status ?? 1);
+try {
+  const { solve } = (await import(pathToFileURL(file).href)) as {
+    solve: () => unknown | Promise<unknown>;
+  };
+
+  const result = await solve();
+  console.log(result);
+} catch (error) {
+  console.error(error);
+  process.exitCode = 1;
+}

@@ -45,6 +45,10 @@ try {
     solve: () => unknown | Promise<unknown>;
   };
 
+  for (let i = 0; i < 1000; i++) {
+    await solve();
+  }
+
   let totalTime = 0;
   let result: unknown;
 
@@ -59,6 +63,7 @@ try {
   console.log(`Result: ${result}`);
   console.log(`Day ${day} - Part ${part}`);
   console.log(`Total time: ${totalTime.toFixed(3)}ms`);
+
   if (iterations > 1) {
     console.log(`Iterations: ${iterations}`);
     console.log(`Average time: ${average.toFixed(3)}ms`);
