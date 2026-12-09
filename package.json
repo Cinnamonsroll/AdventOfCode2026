@@ -1,0 +1,16 @@
+{
+  "name": "advent-of-code",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "day": "tsx run.ts",
+    "visualize": "tsx visualize.ts",
+    "time": "tsx time.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0"
+  }
+}

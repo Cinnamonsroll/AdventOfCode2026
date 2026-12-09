@@ -2,9 +2,9 @@ import * as fs from "node:fs";
 const folder = "day3";
 const inputFile = `${folder}/input.txt`;
 const fileContent = fs.readFileSync(inputFile, "utf-8");
-const grid = fileContent.trim().split(/\s+/) as string[];
+export const grid = fileContent.trim().split(/\s+/) as string[];
 
-export function solve() {
+export function solve(onSquare?: (r: number, c: number, k: number, count: number) => void) {
   let squares = 0;
   for (let r = 0; r < grid.length; r++) {
     for (let c = 0; c < grid[r]!.length; c++) {
@@ -16,6 +16,7 @@ export function solve() {
           grid[r + k]![c + k] === "#"
         ) {
           squares++;
+          onSquare?.(r, c, k, squares);
         }
       }
     }

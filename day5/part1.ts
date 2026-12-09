@@ -2,11 +2,11 @@ import * as fs from "node:fs";
 const folder = "day5";
 const inputFile = `${folder}/input.txt`;
 const fileContent = fs.readFileSync(inputFile, "utf-8");
-const buttons = [...fileContent.matchAll(/\[([^\]]+)\]/g)].map(
+export const buttons = [...fileContent.matchAll(/\[([^\]]+)\]/g)].map(
   (match) => match[1]!,
 );
 
-function press(value: number, button: string): number {
+export function press(value: number, button: string): number {
   if (button === "oct") return Number(value.toString(8));
   if (button === "bksp") return value < 10 ? 0 : Math.floor(value / 10);
   if (button.startsWith("*")) return value * Number(button.slice(1));
@@ -18,7 +18,7 @@ function press(value: number, button: string): number {
   return value === 0 ? Number(button) : Number(`${value}${button}`);
 }
 
-export function solve() {
+export function solve(onLayer?: (depth: number, current: Set<number>, next: Set<number>, reached: Set<number>) => void) {
   const reached = new Set<number>([0]);
   let current = new Set<number>([0]);
 
@@ -31,6 +31,7 @@ export function solve() {
         reached.add(result);
       }
     }
+    onLayer?.(presses + 1, current, next, reached);
     current = next;
   }
 

@@ -10,7 +10,7 @@ type Rule =
   | { kind: "between"; a: string; b: string };
 
 const known = new Map<string, Point>();
-const rules = new Map<string, Rule>();
+export const rules = new Map<string, Rule>();
 
 for (const line of lines) {
   const at = line.match(/^(\w+) is at (-?\d+),(-?\d+)$/);
@@ -34,7 +34,7 @@ for (const line of lines) {
   }
 }
 
-function locate(name: string): Point {
+export function locate(name: string): Point {
   const stack = [name];
   while (stack.length > 0) {
     const current = stack[stack.length - 1]!;

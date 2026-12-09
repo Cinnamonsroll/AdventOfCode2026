@@ -19,8 +19,9 @@ const directions = [
   { dx: 1, dy: 0, end: "E", opposite: "W" },
 ];
 
-export function solve() {
+export function solve(onPass?: (board: string[][]) => void) {
   const board = rows.map((row) => [...row]);
+  onPass?.(board);
   let changed = true;
 
   while (changed) {
@@ -45,6 +46,7 @@ export function solve() {
         }
       }
     }
+    if (changed) onPass?.(board);
   }
 
   let total = 0;

@@ -2,9 +2,9 @@ import * as fs from "node:fs";
 const folder = "day4";
 const inputFile = `${folder}/input.txt`;
 const fileContent = fs.readFileSync(inputFile, "utf-8");
-const barcodes = fileContent.trim().split(/\s+/) as string[];
+export const barcodes = fileContent.trim().split(/\s+/) as string[];
 
-function minPeriod(barcode: string): number {
+export function minPeriod(barcode: string): number {
   const n = barcode.length;
   const conflicts = new Set<number>();
 

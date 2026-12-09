@@ -3,7 +3,7 @@ const folder = "day6";
 const inputFile = `${folder}/input.txt`;
 const fileContent = fs.readFileSync(inputFile, "utf-8");
 const lines = fileContent.trim().split(/\s+/) as string[];
-const graph = new Map<string, Set<string>>();
+export const graph = new Map<string, Set<string>>();
 
 function connect(a: string, b: string) {
   if (!graph.has(a)) graph.set(a, new Set());
@@ -18,7 +18,7 @@ for (const line of lines) {
   }
 }
 
-function distances(start: string): Map<string, number> {
+export function distances(start: string): Map<string, number> {
   const dist = new Map<string, number>([[start, 0]]);
   const queue = [start];
   for (let i = 0; i < queue.length; i++) {
