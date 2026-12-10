@@ -9,13 +9,14 @@ if (!day || !/^[1-9]\d*$/.test(day) || (flag && flag !== "--speed") ||
   console.error("Usage: npm run visualize -- <day> [--speed <multiplier>]");
   process.exit(1);
 }
+
 const file = new URL(`./day${day}/visualizer.ts`, import.meta.url);
 if (!existsSync(file)) {
   console.error(`No visualizer for day ${day}.`);
   process.exit(1);
 }
 
-const { visualize, delay = 80 } = await import(file.href);
+const { visualize, delay = 80, fullFrame = false } = await import(file.href);
 const frames: Generator<string, string | number> = visualize();
 const out = process.stdout;
 if (out.isTTY) {
@@ -27,9 +28,12 @@ let frame = frames.next();
 while (!frame.done) {
   const header = ink(`ADVENT OF CODE  /  DAY ${day}  /  PART 1`, "1;92");
   const content = header + "\n\n" + frame.value;
-  const screen = out.isTTY
-    ? "\x1b[H" + content.split("\n").slice(0, Math.max(1, out.rows - 2)).map(line => {
-        
+  const lines = content.split("\n");
+  const fits = !fullFrame || (lines.length <= out.rows - 2 &&
+    lines.every(line => line.replace(/\x1b\[[\d;]*m/g, "").length < out.columns));
+  
+  const screen = out.isTTY && fits
+    ? "\x1b[H" + lines.slice(0, Math.max(1, out.rows - 2)).map(line => {
         let width = 0, clipped = "";
         for (const token of line.match(/\x1b\[[\d;]*m|[^\x1b]/g) ?? []) {
           if (token.length === 1 && ++width >= out.columns) break;
