@@ -15,12 +15,14 @@ export function* visualize() {
   const high = Math.max(...history);
   const peak = Math.max(Math.abs(low), Math.abs(high)) || 1;
   const level = (value: number) =>
-    MIDDLE - Math.round(Math.sign(value) * Math.sqrt(Math.abs(value) / peak) * MIDDLE);
+    MIDDLE -
+    Math.round(Math.sign(value) * Math.sqrt(Math.abs(value) / peak) * MIDDLE);
   const { width } = viewport(96, 24);
   const group = Math.ceil(history.length / Math.max(40, width));
   const columns = Math.ceil(history.length / group);
-  const values = Array.from({ length: columns }, (_, column) =>
-    history[Math.min(history.length, (column + 1) * group) - 1]!,
+  const values = Array.from(
+    { length: columns },
+    (_, column) => history[Math.min(history.length, (column + 1) * group) - 1]!,
   );
 
   function picture(index: number) {
@@ -31,8 +33,8 @@ export function* visualize() {
       !step || step.taken === undefined
         ? ""
         : step.taken
-        ? "condition passed"
-        : "condition skipped";
+          ? "condition passed"
+          : "condition skipped";
     const lines = [
       `Logistics software  |  instruction ${done}/${steps.length}  |  pi is item 2026`,
       `${bar(done, steps.length, 12)}  acc = ${acc}  ${outcome}`,
@@ -48,14 +50,20 @@ export function* visualize() {
         i === index
           ? ink(program[i]!, "1;93")
           : i > index || taken === false
-          ? ink(program[i]!, "90")
-          : program[i]!;
-      const note = taken === undefined ? "" : taken ? ink("+", "92") : ink("x", "91");
+            ? ink(program[i]!, "90")
+            : program[i]!;
+      const note =
+        i > index || taken === undefined
+          ? ""
+          : taken
+            ? ink("+", "92")
+            : ink("x", "91");
       lines.push(`${mark} ${number}  ${text}${note ? " " + note : ""}`);
     }
 
     const drawn = index < 0 ? 0 : Math.floor((index + 1) / group) + 1;
-    const live = index < 0 || index >= steps.length ? -1 : Math.floor((index + 1) / group);
+    const live =
+      index < 0 || index >= steps.length ? -1 : Math.floor((index + 1) / group);
     lines.push("");
     for (let row = 0; row < ROWS; row++) {
       let line = "";
@@ -69,13 +77,14 @@ export function* visualize() {
         );
         const from = Math.min(spot, MIDDLE);
         const to = Math.max(spot, MIDDLE);
-        line += row === spot
-          ? ink(column === live ? "@" : "#", column === live ? "1;93" : "92")
-          : row >= from && row <= to
-          ? ink(":", "90")
-          : row === MIDDLE
-          ? ink("-", "90")
-          : " ";
+        line +=
+          row === spot
+            ? ink(column === live ? "@" : "#", column === live ? "1;93" : "92")
+            : row >= from && row <= to
+              ? ink(":", "90")
+              : row === MIDDLE
+                ? ink("-", "90")
+                : " ";
       }
       lines.push(line);
     }
